@@ -30,7 +30,7 @@ class FeedWidgetRepository internal constructor(
             dateFormat = feedAppearanceSettingsRepository.getDateFormat(),
             timeFormat = feedAppearanceSettingsRepository.getTimeFormat(),
         )
-        return databaseHelper.getFeedWidgetItems(pageSize = 15, filter = filter)
+        return databaseHelper.getFeedWidgetItems(pageSize = 50, filter = filter)
             .map { items ->
                 items.map { item ->
                     item.toFeedItem(dateFormatter, settings = settings)
