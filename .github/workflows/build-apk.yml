@@ -3,7 +3,7 @@ name: Build FeedFlow APK
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Allows manual trigger from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
@@ -23,10 +23,6 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
-
-      - name: Install required Android SDK packages
-        run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
 
       - name: Copy dummy google-services.json
         run: |
